@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: platinum-urban-gloss-demo
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BUSINESS_PHONE
+        value: "+447453915268"
+databases:
+  - name: platinum-urban-gloss-db
+    databaseName: platinum_gloss
+    user: platinum_gloss_user
